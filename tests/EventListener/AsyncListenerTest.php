@@ -13,6 +13,7 @@ use Symfony\Contracts\EventDispatcher\{
     Event,
     EventDispatcherInterface
 };
+use Generator;
 
 class AsyncListenerTest extends TestCase
 {
@@ -51,7 +52,7 @@ class AsyncListenerTest extends TestCase
         $this->assertTrue($this->asyncServiceMock->asyncService->isEmpty());
     }
 
-    public static function provideCallOnTerminateEventsCases(): iterable
+    public static function provideCallOnTerminateEventsCases(): Generator
     {
         yield 'kernel.terminate' => [KernelEvents::TERMINATE];
         yield 'console.terminate' => ['console.terminate'];

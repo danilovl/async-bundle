@@ -70,7 +70,9 @@ class AsyncService implements ResetInterface
 
             while (!$this->isEmpty()) {
                 if (++$round > self::MAX_CALL_ROUNDS) {
-                    throw new LogicException(sprintf('Async call rounds limit (%d) exceeded.', self::MAX_CALL_ROUNDS));
+                    $message = sprintf('Async call rounds limit (%d) exceeded.', self::MAX_CALL_ROUNDS);
+
+                    throw new LogicException($message);
                 }
 
                 $this->sort();

@@ -226,7 +226,7 @@ class AsyncServiceTest extends TestCase
         $this->assertTrue($asyncService->isEmpty());
     }
 
-    public function testCallAfterExceptionDoesNotRepeatOldCallables(): void
+    public function testExceptionClearsOldCallables(): void
     {
         $asyncService = $this->createAsyncService();
         $result = [];
